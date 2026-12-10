@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="cabeza(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${titulo} + ' | E-Fashion'">E-Fashion</title>
+
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+    <header th:fragment="menu">
+        <nav class="navbar">
+            <a class="logo" th:href="@{/}">E-FASHION</a>
+
+            <div class="nav-links">
+                <a th:href="@{/}">Inicio</a>
+                <a href="#catalogo">Colección</a>
+                <a href="#nosotros">Nosotros</a>
+            </div>
+        </nav>
+    </header>
+
+    <footer th:fragment="pie">
+        <div class="footer">
+            <p>© 2026 E-Fashion. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

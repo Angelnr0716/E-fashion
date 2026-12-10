@@ -1,0 +1,9 @@
+.git
+.github
+.vscode
+.idea
+.mvn
+target/
+.env
+*.log
+.DS_Store
