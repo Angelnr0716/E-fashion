@@ -1,0 +1,44 @@
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: efashion-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-efashion}
+      POSTGRES_USER: ${POSTGRES_USER:-efashion}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-efashion_local}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - efashion_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: efashion-app
+    restart: unless-stopped
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    environment:
+      PORT: 8080
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-efashion}
+      DB_USER: ${POSTGRES_USER:-efashion}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-efashion_local}
+
+    ports:
+      - "8080:8080"
+
+volumes:
+  efashion_data:
