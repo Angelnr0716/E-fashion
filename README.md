@@ -61,14 +61,14 @@ Cada integrante es dueño de su módulo: lo diseña en detalle, lo programa, lo 
 | Módulo | Dueño | RF que cubre | Tablas que usa | Pantallas del prototipo | Depende de |
 |---|---|---|---|---|---|
 | Común: proyecto base, plantilla, menú y despliegue | Juan Ángel Narváez Reyes (Líder técnico) | — | — | Plantilla base (`fragmentos.html`) | — |
-| Usuarios y acceso | Juan Marcos Hernández Rodríguez | `RF1` (`RF1.1`–`RF1.5`) | Por definir en sesión V1 (E2) | Por definir según prototipo (E3) | Común |
-| Catálogo e inventario de prendas | Andrea Rivera López | `RF2` (`RF2.1`–`RF2.4.3`) | Por definir en sesión V1 (E2) | Por definir según prototipo (E3) | Usuarios y acceso |
-| Carrito de compras | Juan Ángel Narváez Reyes | `RF3` (`RF3.1`–`RF3.3`) | Por definir en sesión V1 (E2) | Por definir según prototipo (E3) | Usuarios y acceso, Catálogo e inventario |
-| Pagos y envíos | Jefer García Rangel | `RF4` (`RF4.1`–`RF4.1.2`), `RF5` (`RF5.1`–`RF5.3`) | Por definir en sesión V1 (E2) | Por definir según prototipo (E3) | Carrito de compras |
-| Facturación y notas crédito | Jesús Alcalá Hernández | `RF6` (`RF6.1`–`RF6.2.1`) | Por definir en sesión V1 (E2) | Por definir según prototipo (E3) | Pagos y envíos |
-| Panel administrativo y reportes de ventas | Juan Ángel Narváez Reyes | `RF7` (`RF7.1`) | Por definir en sesión V1 (E2) | Por definir según prototipo (E3) | Catálogo e inventario, Facturación |
+| Usuarios y acceso | Juan Marcos Hernández Rodríguez | `RF1` (`RF1.1`–`RF1.5`) | `usuarios` | Por definir según prototipo (E3) | Común |
+| Catálogo e inventario de prendas | Andrea Rivera López | `RF2` (`RF2.1`–`RF2.4.3`) | `productos` | Por definir según prototipo (E3) | Usuarios y acceso |
+| Carrito de compras | Juan Ángel Narváez Reyes | `RF3` (`RF3.1`–`RF3.3`) | `carritos`, `detalle_carrito`, `productos` | Por definir según prototipo (E3) | Usuarios y acceso, Catálogo e inventario |
+| Pagos y envíos | Jefer García Rangel | `RF4` (`RF4.1`–`RF4.1.2`), `RF5` (`RF5.1`–`RF5.3`) | `envios`, `ventas`, `detalle_venta`, `pagos` | Por definir según prototipo (E3) | Carrito de compras |
+| Facturación y notas crédito | Jesús Alcalá Hernández | `RF6` (`RF6.1`–`RF6.2.1`) | `facturas`, `notas_credito`, `ventas`, `detalle_venta` | Por definir según prototipo (E3) | Pagos y envíos |
+| Panel administrativo y reportes de ventas | Juan Ángel Narváez Reyes | `RF7` (`RF7.1`) | `ventas`, `detalle_venta`, `facturas`, `productos` | Por definir según prototipo (E3) | Catálogo e inventario, Facturación |
 
-> **Nota:** Las columnas *Tablas que usa* y *Pantallas del prototipo* se completarán una vez el equipo apruebe el diagrama entidad-relación normalizado, el diccionario de datos (`V1__esquema.sql`) y los prototipos navegables (`E3`).
+> **Nota:** La columna *Pantallas del prototipo* se completará una vez el equipo apruebe los prototipos navegables (`E3`).
 
 ## 6. Arquitectura del sistema
 
