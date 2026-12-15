@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragmentos :: cabeza('Inicio')}"></head>
+
+<body>
+
+    <header th:replace="~{fragmentos :: menu}"></header>
+
+    <main>
+        <section class="hero">
+            <div class="contenedor hero-grid">
+                <div class="hero-texto">
+                    <span class="etiqueta-hero">Nueva colección 2026</span>
+                    <h1>Prendas modernas pensadas para tu estilo diario</h1>
+                    <p>
+                        Explora nuestro catálogo actualizado con las últimas tendencias en camisas,
+                        pantalones, blusas y faldas seleccionadas para cada ocasión.
+                    </p>
+                    <div class="hero-botones">
+                        <a class="btn btn-primario" href="#coleccion">Ver colección</a>
+                        <a class="btn btn-secundario" href="#categorias">Explorar categorías</a>
+                    </div>
+                </div>
+
+                <aside class="hero-resumen">
+                    <div class="resumen-tarjeta">
+                        <span class="resumen-dato" th:text="${#lists.size(productos)}">8</span>
+                        <span class="resumen-label">Prendas disponibles</span>
+                    </div>
+                    <div class="resumen-tarjeta">
+                        <span class="resumen-dato">4</span>
+                        <span class="resumen-label">Líneas de vestir</span>
+                    </div>
+                    <div class="resumen-tarjeta">
+                        <span class="resumen-dato">100%</span>
+                        <span class="resumen-label">Pagos seguros (PSE · Nequi · Bancolombia · Efecty)</span>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section id="categorias" class="seccion seccion-clara">
+            <div class="contenedor">
+                <div class="seccion-encabezado">
+                    <h2>Compra por categoría</h2>
+                    <p>Selecciona el tipo de prenda que buscas para filtrar el catálogo al instante.</p>
+                </div>
+
+                <div class="categorias-grid">
+                    <a th:each="t : ${tipos}"
+                       th:href="@{/(tipo=${t.name()}, genero=${generoSeleccionado != null ? generoSeleccionado.name() : null})} + '#coleccion'"
+                       th:classappend="${tipoSeleccionado == t} ? ' categoria-activa' : ''"
+                       class="categoria-card">
+                        <span class="categoria-nombre" th:text="${t.plural}">Camisas</span>
+                        <span class="categoria-accion">Ver prendas →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="coleccion" class="seccion">
+            <div class="contenedor">
+                <div class="coleccion-cabecera">
+                    <div>
+                        <h2>Colección destacada</h2>
+                        <p class="coleccion-subtitulo">
+                            Mostrando <strong th:text="${#lists.size(productos)}">0</strong> prendas activas del catálogo.
+                        </p>
+                    </div>
+
+                    <div class="filtros-barra">
+                        <div class="filtro-grupo">
+                            <span class="filtro-titulo">Tipo:</span>
+                            <a class="filtro-chip"
+                               th:classappend="${tipoSeleccionado == null} ? ' activo' : ''"
+                               th:href="@{/(genero=${generoSeleccionado != null ? generoSeleccionado.name() : null})} + '#coleccion'">
+                                Todas
+                            </a>
+                            <a th:each="t : ${tipos}"
+                               class="filtro-chip"
+                               th:classappend="${tipoSeleccionado == t} ? ' activo' : ''"
+                               th:href="@{/(tipo=${t.name()}, genero=${generoSeleccionado != null ? generoSeleccionado.name() : null})} + '#coleccion'"
+                               th:text="${t.plural}">
+                                Camisas
+                            </a>
+                        </div>
+
+                        <div class="filtro-grupo">
+                            <span class="filtro-titulo">Género:</span>
+                            <a class="filtro-chip"
+                               th:classappend="${generoSeleccionado == null} ? ' activo' : ''"
+                               th:href="@{/(tipo=${tipoSeleccionado != null ? tipoSeleccionado.name() : null})} + '#coleccion'">
+                                Todos
+                            </a>
+                            <a th:each="g : ${generos}"
+                               class="filtro-chip"
+                               th:classappend="${generoSeleccionado == g} ? ' activo' : ''"
+                               th:href="@{/(tipo=${tipoSeleccionado != null ? tipoSeleccionado.name() : null}, genero=${g.name()})} + '#coleccion'"
+                               th:text="${g.etiqueta}">
+                                Hombre
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div th:if="${#lists.isEmpty(productos)}" class="estado-vacio">
+                    <h3>No encontramos prendas con esa combinación de filtros</h3>
+                    <p>Prueba cambiando el tipo o género seleccionado para ver todo el catálogo disponible.</p>
+                    <a class="btn btn-primario" th:href="@{/#coleccion}">Ver toda la colección</a>
+                </div>
+
+                <div th:unless="${#lists.isEmpty(productos)}" class="productos-grid">
+                    <article th:each="producto : ${productos}" class="producto-card">
+                        <div class="producto-imagen">
+                            <img th:src="${producto.imagenUrl != null ? producto.imagenUrl : '/images/prenda-placeholder.svg'}"
+                                 th:alt="${producto.nombre}"
+                                 onerror="this.onerror=null;this.src='/images/prenda-placeholder.svg';">
+                            <span class="badge-tipo" th:text="${producto.tipo.singular}">Camisa</span>
+                        </div>
+
+                        <div class="producto-cuerpo">
+                            <div class="producto-meta">
+                                <span th:text="${producto.genero.etiqueta}">Hombre</span>
+                                <span>·</span>
+                                <span>Talla <strong th:text="${producto.talla}">M</strong></span>
+                            </div>
+
+                            <h3 class="producto-nombre" th:text="${producto.nombre}">Camisa Oxford</h3>
+
+                            <p class="producto-descripcion"
+                               th:text="${producto.descripcion != null ? producto.descripcion : 'Prenda de temporada E-Fashion.'}">
+                                Descripción de prenda.
+                            </p>
+
+                            <div class="producto-pie">
+                                <div class="producto-precio"
+                                     th:text="'$' + ${#numbers.formatDecimal(producto.precio, 1, 'POINT', 0, 'COMMA')}">
+                                    $89.900
+                                </div>
+                                <span class="producto-stock"
+                                      th:classappend="${producto.existencias == 0} ? ' agotado' : ''"
+                                      th:text="${producto.existencias > 0 ? producto.existencias + ' disponibles' : 'Agotado'}">
+                                    18 disponibles
+                                </span>
+                            </div>
+
+                            <div class="producto-codigo">
+                                Ref: <span th:text="${producto.codigo}">EF-CAM-001</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="nosotros" class="seccion seccion-clara">
+            <div class="contenedor">
+                <div class="seccion-encabezado">
+                    <h2>¿Por qué elegir E-Fashion?</h2>
+                    <p>Diseñada para que encuentres prendas actuales de forma rápida, clara y segura.</p>
+                </div>
+
+                <div class="beneficios-grid">
+                    <div class="beneficio-card">
+                        <h3>Catálogo en tendencia</h3>
+                        <p>Prendas actualizadas continuamente por estilos, géneros y tallas demandadas.</p>
+                    </div>
+                    <div class="beneficio-card">
+                        <h3>Compra flexible</h3>
+                        <p>Opciones de pago pensadas para Colombia: PSE, Efecty, Nequi y Bancolombia.</p>
+                    </div>
+                    <div class="beneficio-card">
+                        <h3>Envíos confiables</h3>
+                        <p>Gestión clara de tus direcciones de entrega y facturación electrónica de respaldo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer th:replace="~{fragmentos :: pie}"></footer>
+
+</body>
+</html>

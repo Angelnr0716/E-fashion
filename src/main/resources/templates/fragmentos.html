@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 
@@ -19,15 +18,26 @@
 
             <div class="nav-links">
                 <a th:href="@{/}">Inicio</a>
-                <a href="#catalogo">Colección</a>
-                <a href="#nosotros">Nosotros</a>
+                <a th:href="@{/#categorias}">Categorías</a>
+                <a th:href="@{/#coleccion}">Colección</a>
+                <a th:href="@{/#nosotros}">Nosotros</a>
+            </div>
+
+            <div class="nav-acciones">
+                <a class="btn-nav" th:href="@{/#coleccion}">Explorar</a>
             </div>
         </nav>
     </header>
 
     <footer th:fragment="pie">
         <div class="footer">
-            <p>© 2026 E-Fashion. Todos los derechos reservados.</p>
+            <div class="footer-contenido">
+                <div>
+                    <p class="footer-marca">E-FASHION</p>
+                    <p class="footer-texto">Moda actual y catálogo renovado por E-Fashion S.A.S.</p>
+                </div>
+                <p class="footer-copy">© 2026 E-Fashion · Proyecto Formativo SENA ADSO (Ficha 3230489)</p>
+            </div>
         </div>
     </footer>
 
